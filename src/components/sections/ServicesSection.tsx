@@ -121,7 +121,7 @@ export default function ServicesSection() {
             <article
               key={service.id}
               data-service-card
-              className="flex min-h-[280px] min-w-[230px] flex-1 flex-col justify-between border border-white/40 p-6 sm:min-w-[260px] sm:p-8"
+              className="flex min-h-70 min-w-57.5 flex-1 flex-col justify-between border border-white/40 p-6 sm:min-w-65 sm:p-8"
             >
               <h3 className="whitespace-pre-line text-xl font-light leading-snug sm:text-2xl">
                 {service.title}

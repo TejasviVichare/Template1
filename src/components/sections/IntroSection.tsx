@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useRef } from "react";
@@ -52,61 +51,74 @@ export default function IntroSection() {
   return (
     <section
       ref={sectionRef}
-      className="bg-[#f4f0e9] py-20 text-[#242321] md:py-28"
+      className="bg-[#f4efe9] py-20 text-[#23211f] md:py-28"
     >
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 md:grid-cols-2 md:gap-20 md:px-12">
+      <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 md:grid-cols-12 md:gap-12 md:px-12">
         {/* Text content */}
-        <div>
+        <div className="md:col-span-6">
           <p
             data-intro-text
-            className="mb-4 text-[10px] tracking-[0.2em] text-[#8d795b]"
+            className="mb-3 text-xs font-normal tracking-[0.01em] text-[#5c5750]"
           >
-            THE MEANING BEHIND THE NAME
+            The Meaning Behind The Name
           </p>
 
           <h2
             data-intro-text
-            className="font-display text-4xl leading-tight md:text-5xl"
+            className="font-sans text-4xl font-normal leading-[1.12] tracking-tight text-[#1f1e1c] md:text-[3.25rem]"
           >
             To create with soul,
             <br />
-            creativity & love.
+            <span className="inline-block pl-16 sm:pl-24 md:pl-32">
+              creativity &amp; love.
+            </span>
           </h2>
 
-          <div className="mt-10 max-w-md md:ml-12">
+          <div className="mt-20 max-w-md md:ml-32 md:mt-36">
             <p
               data-intro-text
-              className="text-sm leading-7 text-black/60"
+              className="text-[13.5px] font-normal leading-[1.55] text-[#2b2927]/80"
             >
-              MIRAKI is a design studio that believes every space
-              should reflect the people who live, work, and create
-              within it. We bring together thoughtful design,
-              natural materials, and meaningful details to create
-              interiors that feel personal and timeless.
+              MERAKI is a Greek word that captures something rare—the
+              act of leaving a piece of yourself in what you create. It
+              is the soul behind the work. The passion that turns the
+              ordinary into the extraordinary.
+            </p>
+
+            <p
+              data-intro-text
+              className="mt-5 text-[13.5px] font-normal leading-[1.55] text-[#2b2927]/80"
+            >
+              At MERAKI, we carry this philosophy into everything we
             </p>
 
             <Link
               data-intro-text
               href="/about"
-              className="mt-6 inline-block border-b border-[#8d795b] pb-2 text-xs transition-opacity hover:opacity-60"
+              className="mt-4 inline-flex items-center gap-1.5 border-b border-[#8f8a82] pb-1 text-[13.5px] font-medium text-[#1f1e1c] transition-opacity hover:opacity-65"
             >
-              Our Story ↗
+              <span>Our Story</span>
+              <span aria-hidden="true" className="text-xs leading-none">
+                ↗
+              </span>
             </Link>
           </div>
         </div>
 
         {/* Image */}
-        <div
-          data-intro-image
-          className="relative aspect-[4/5] overflow-hidden"
-        >
-          <Image
-            src="/images/intro-interior.jpg"
-            alt="Calm interior with natural textures and soft furnishings"
-            fill
-            sizes="(max-width: 768px) 100vw, 50vw"
-            className="object-cover"
-          />
+        <div className="md:col-span-6">
+          <div
+            data-intro-image
+            className="relative aspect-6/5 w-full overflow-hidden"
+          >
+            <Image
+              src="/images/Image1.jpg"
+              alt="Calm interior with natural textures and soft furnishings"
+              fill
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="object-cover"
+            />
+          </div>
         </div>
       </div>
     </section>

@@ -37,22 +37,27 @@ export default function FeatureSection({
 }: FeatureSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
 
-  useGSAP(
-    () => {
-      const media = gsap.matchMedia();
+ 
+useGSAP(
+  () => {
+    const media = gsap.matchMedia();
 
-      media.add(
-        "(prefers-reduced-motion: no-preference)",
-        () => {
-          const imageElement = sectionRef.current?.querySelector(
-            "[data-feature-image]"
-          );
+    media.add(
+      "(prefers-reduced-motion: no-preference)",
+      () => {
+        const section = sectionRef.current;
 
-          const contentElements =
-            sectionRef.current?.querySelectorAll(
-              "[data-feature-content]"
-            );
+        if (!section) return;
 
+        const imageElement = section.querySelector(
+          "[data-feature-image]"
+        );
+
+        const contentElements = section.querySelectorAll(
+          "[data-feature-content]"
+        );
+
+        if (imageElement) {
           gsap.fromTo(
             imageElement,
             { scale: 1.08 },
@@ -61,13 +66,15 @@ export default function FeatureSection({
               duration: 1.3,
               ease: "power2.out",
               scrollTrigger: {
-                trigger: sectionRef.current,
+                trigger: section,
                 start: "top 75%",
                 once: true,
               },
             }
           );
+        }
 
+        if (contentElements.length > 0) {
           gsap.fromTo(
             contentElements,
             { y: 30, opacity: 0 },
@@ -78,19 +85,21 @@ export default function FeatureSection({
               stagger: 0.15,
               ease: "power2.out",
               scrollTrigger: {
-                trigger: sectionRef.current,
+                trigger: section,
                 start: "top 75%",
                 once: true,
               },
             }
           );
         }
-      );
+      }
+    );
 
-      return () => media.revert();
-    },
-    { scope: sectionRef }
-  );
+    return () => media.revert();
+  },
+  { scope: sectionRef }
+);
+
 
   const imageOrder =
     imagePosition === "left"
@@ -110,16 +119,16 @@ export default function FeatureSection({
     >
       {/* Image */}
       <div
-        className={`relative min-h-[55svh] overflow-hidden ${imageOrder}`}
+        className={`relative min-h-[55svh] ${imageOrder}`}
       >
-        <Image
-          data-feature-image
-          src={image}
-          alt={imageAlt}
-          fill
-          sizes="(max-width: 768px) 100vw, 50vw"
-          className="object-cover"
-        />
+       <Image
+  data-feature-image
+  src={image}
+  alt={imageAlt}
+  fill
+  sizes="(max-width: 768px) 100vw, 50vw"
+  className="object-cover object-center"
+/>
       </div>
 
       {/* Content */}

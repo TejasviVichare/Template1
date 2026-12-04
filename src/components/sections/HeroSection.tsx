@@ -109,7 +109,7 @@ export default function HeroSection() {
 
           <h1
             data-hero-title
-            className="font-display text-5xl leading-[1.05] md:text-5xl lg:text-8xl"
+            className="font-display text-5xl leading-[1.05] md:text-7xl lg:text-8xl"
           >
             {siteConfig.hero.title}
             <br />

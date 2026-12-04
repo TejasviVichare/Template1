@@ -10,7 +10,7 @@ const Navbar = () => {
 
   return (
     <header  className="absolute top-0 left-0 z-50 w-full bg-[#1c1c1a]">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-1 md:px-12">
+      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-1 md:px-12 sticky">
               {/* Brand */}
 <Link href="/" className="relative z-50">
 <Image

@@ -5,6 +5,8 @@ import IntroSection from "@/components/sections/IntroSection";
 import FeatureSection from "@/components/sections/FeatureSection";
 import { features } from "@/data/features";
 import ServicesSection from "@/components/sections/ServicesSection";
+import CTASection from "@/components/sections/CTASection";
+import Footer from "@/components/layout/Footer";
 
 
 export default function Home() {
@@ -29,7 +31,8 @@ export default function Home() {
       />
      ))}
       <ServicesSection />
-
+     <CTASection />
+     <Footer />
     </main>
   );
 }

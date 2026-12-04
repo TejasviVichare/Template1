@@ -116,7 +116,7 @@ export default function IntroSection() {
               alt="Calm interior with natural textures and soft furnishings"
               fill
               sizes="(max-width: 768px) 100vw, 50vw"
-              className="object-cover"
+              className="object-contain"
             />
           </div>
         </div>

@@ -144,7 +144,7 @@ export default function Footer() {
       ref={footerRef}
       className="overflow-hidden bg-black px-5 py-12 text-white sm:px-8 sm:py-16 lg:px-16"
     >
-      <div className="mx-auto max-w-[1440px]">
+      <div className="mx-auto max-w-360">
 
         {/* Main Footer Content */}
         <div className="border-t border-white/15 pt-8 sm:pt-10">
@@ -273,7 +273,7 @@ export default function Footer() {
             className="select-none text-center text-[19vw] font-light leading-[0.8] tracking-[-0.09em] sm:text-[18vw] lg:text-[17vw]"
             aria-label="LE:MMA"
           >
-            <span className="bg-gradient-to-b from-[#bdbdbd] via-[#666666] to-[#050505] bg-clip-text text-transparent">
+            <span className="bg-linear-to-b from-[#bdbdbd] via-[#666666] to-[#050505] bg-clip-text text-transparent">
               LE:MMA
             </span>
           </div>

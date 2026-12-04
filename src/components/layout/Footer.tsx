@@ -285,7 +285,7 @@ export default function Footer() {
           className="mt-8 flex items-center justify-between gap-4 text-[10px] font-light text-white/45 sm:mt-12 sm:text-xs"
         >
           <p>
-            © {new Date().getFullYear()} All Rights Reserved.
+            © 2026 All Rights Reserved.
           </p>
 
           <Link

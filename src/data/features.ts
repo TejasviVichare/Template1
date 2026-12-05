@@ -24,19 +24,19 @@ export const features: Feature[] = [
     accentColor: "#777064",
     images: [
       {
-        src: "/images/Image1.jpg",
+        src: "/images/Image2.jpg",
         alt: "Elegant residential interior",
       },
       {
-        src: "/images/Image2.jpg",
+        src: "/images/set1.png",
         alt: "Warm living room interior",
       },
       {
-        src: "/images/Image3.jpg",
+        src: "/images/set2.png",
         alt: "Contemporary residential space",
       },
       {
-        src: "/images/Image4.jpg",
+        src: "/images/set3.png",
         alt: "Minimal bedroom interior",
       },
     ],
@@ -53,19 +53,19 @@ export const features: Feature[] = [
     accentColor: "#777064",
     images: [
       {
-        src: "/images/Image1.jpg",
+        src: "/images/Image3.jpg",
         alt: "Modern commercial interior",
       },
       {
-        src: "/images/Image2.jpg",
+        src: "/images/set4.png",
         alt: "Contemporary office space",
       },
       {
-        src: "/images/Image3.jpg",
+        src: "/images/set5.png",
         alt: "Designed commercial lounge",
       },
       {
-        src: "/images/Image4.jpg",
+        src: "/images/set6.png",
         alt: "Minimal workspace interior",
       },
     ],
@@ -82,19 +82,19 @@ export const features: Feature[] = [
     accentColor: "#777064",
     images: [
       {
-        src: "/images/Image1.jpg",
+        src: "/images/Image4.jpg",
         alt: "Interior design detail",
       },
       {
-        src: "/images/Image2.jpg",
+        src: "/images/set7.png",
         alt: "Natural materials and textures",
       },
       {
-        src: "/images/Image3.jpg",
+        src: "/images/set8.png",
         alt: "Furniture and lighting detail",
       },
       {
-        src: "/images/Image4.jpg",
+        src: "/images/set9.png",
         alt: "Refined interior styling",
       },
     ],

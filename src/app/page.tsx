@@ -15,21 +15,12 @@ export default function Home() {
       <Navbar />
       <HeroSection />
       <IntroSection />
-      {features.map((feature) => (
-      <FeatureSection
-        key={feature.id}
-        title={feature.title}
-        subtitle={feature.subtitle}
-        buttonText={feature.buttonText}
-        buttonHref={feature.buttonHref}
-        image={feature.image}
-        imageAlt={feature.imageAlt}
-        imagePosition={feature.imagePosition}
-        background={feature.background}
-        textColor={feature.textColor}
-        accentColor={feature.accentColor}
-      />
-     ))}
+ {features.map((feature, index) => (
+        <FeatureSection
+          key={index}
+          {...feature}
+        />
+      ))}
       <ServicesSection />
      <CTASection />
      <Footer />

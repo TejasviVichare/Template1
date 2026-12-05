@@ -10,13 +10,17 @@ import { useGSAP } from "@gsap/react";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
+export type FeatureImage = {
+  src: string;
+  alt: string;
+};
+
 type FeatureSectionProps = {
   title: string;
   subtitle?: string;
   buttonText: string;
   buttonHref: string;
-  image: string;
-  imageAlt: string;
+  images: FeatureImage[];
   imagePosition?: "left" | "right";
   background: string;
   textColor: string;
@@ -28,8 +32,7 @@ export default function FeatureSection({
   subtitle,
   buttonText,
   buttonHref,
-  image,
-  imageAlt,
+  images,
   imagePosition = "left",
   background,
   textColor,
@@ -37,115 +40,195 @@ export default function FeatureSection({
 }: FeatureSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
 
- 
-useGSAP(
-  () => {
-    const media = gsap.matchMedia();
+  useGSAP(
+    () => {
+      const section = sectionRef.current;
 
-    media.add(
-      "(prefers-reduced-motion: no-preference)",
-      () => {
-        const section = sectionRef.current;
+      if (!section || images.length === 0) return;
 
-        if (!section) return;
+      const mainImages = section.querySelectorAll<HTMLElement>(
+        "[data-feature-main-image]"
+      );
 
-        const imageElement = section.querySelector(
-          "[data-feature-image]"
-        );
+      const movingImages = section.querySelectorAll<HTMLElement>(
+        "[data-feature-moving-image]"
+      );
 
-        const contentElements = section.querySelectorAll(
-          "[data-feature-content]"
-        );
+      const media = gsap.matchMedia();
 
-        if (imageElement) {
-          gsap.fromTo(
-            imageElement,
-            { scale: 1.08 },
-            {
-              scale: 1,
-              duration: 1.3,
-              ease: "power2.out",
-              scrollTrigger: {
-                trigger: section,
-                start: "top 75%",
-                once: true,
+      media.add(
+        "(min-width: 768px) and (prefers-reduced-motion: no-preference)",
+        () => {
+          const getTravelDistance = () => window.innerHeight * 1.15;
+
+          gsap.set(mainImages, { opacity: 0 });
+          gsap.set(mainImages[0], { opacity: 1 });
+
+          gsap.set(movingImages, {
+            xPercent: -50,
+            yPercent: -50,
+            y: getTravelDistance,
+            scale: 0.65,
+            opacity: 0,
+          });
+
+          const timeline = gsap.timeline({
+          scrollTrigger: {
+            trigger: section,
+            start: "top top",
+            end: `+=${images.length * 1200}`,
+            pin: true,
+            scrub: 1.5,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+          },
+          });
+
+          images.forEach((_, index) => {
+            const movingImage = movingImages[index];
+
+            // Image travels upward through the content area.
+            timeline.fromTo(
+              movingImage,
+              {
+                y: getTravelDistance,
+                opacity: 0,
               },
-            }
-          );
-        }
-
-        if (contentElements.length > 0) {
-          gsap.fromTo(
-            contentElements,
-            { y: 30, opacity: 0 },
-            {
-              y: 0,
-              opacity: 1,
-              duration: 0.9,
-              stagger: 0.15,
-              ease: "power2.out",
-              scrollTrigger: {
-                trigger: section,
-                start: "top 75%",
-                once: true,
+              {
+                y: () => -getTravelDistance(),
+                opacity: 1,
+                duration: 1,
+                ease: "none",
               },
+              index
+            );
+
+            // Scale up at the center, then scale down as it exits.
+            timeline.fromTo(
+              movingImage,
+              {
+                scale: 0.65,
+              },
+              {
+                scale: 1.2,
+                duration: 0.5,
+                ease: "none",
+              },
+              index + 0.25
+            );
+
+            timeline.to(
+              movingImage,
+              {
+                scale: 0.75,
+                duration: 0.5,
+                ease: "none",
+              },
+              index + 0.75
+            );
+
+            // Crossfade the large image on the opposite side.
+            if (index > 0) {
+              timeline.to(
+                mainImages[index - 1],
+                {
+                  opacity: 0,
+                  duration: 0.2,
+                  ease: "none",
+                },
+                index + 0.45
+              );
+
+              timeline.to(
+                mainImages[index],
+                {
+                  opacity: 1,
+                  duration: 0.2,
+                  ease: "none",
+                },
+                index + 0.45
+              );
             }
-          );
+          });
         }
-      }
-    );
+      );
 
-    return () => media.revert();
-  },
-  { scope: sectionRef }
-);
-
+      return () => media.revert();
+    },
+    {
+      scope: sectionRef,
+      dependencies: [images],
+      revertOnUpdate: true,
+    }
+  );
 
   const imageOrder =
-    imagePosition === "left"
-      ? "md:order-1"
-      : "md:order-2";
+    imagePosition === "left" ? "md:order-1" : "md:order-2";
 
   const contentOrder =
-    imagePosition === "left"
-      ? "md:order-2"
-      : "md:order-1";
+    imagePosition === "left" ? "md:order-2" : "md:order-1";
 
   return (
     <section
       ref={sectionRef}
       style={{ backgroundColor: background, color: textColor }}
-      className="grid grid-cols-1 overflow-hidden md:min-h-[75svh] md:grid-cols-2"
+      className="grid grid-cols-1 md:min-h-[100svh] md:grid-cols-2"
     >
-      {/* Image */}
+      {/* Large image with crossfade */}
       <div
-        className={`relative min-h-[55svh] ${imageOrder}`}
+        className={`relative min-h-[55svh] overflow-hidden md:min-h-[100svh] ${imageOrder}`}
       >
-       <Image
-  data-feature-image
-  src={image}
-  alt={imageAlt}
-  fill
-  sizes="(max-width: 768px) 100vw, 50vw"
-  className="object-cover object-center"
-/>
+        {images.map((item, index) => (
+          <div
+            key={item.src}
+            data-feature-main-image
+            className="absolute inset-0"
+            style={{ opacity: index === 0 ? 1 : 0 }}
+          >
+            <Image
+              src={item.src}
+              alt={item.alt}
+              fill
+              priority={index === 0}
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="object-cover object-center"
+            />
+          </div>
+        ))}
       </div>
 
-      {/* Content */}
+      {/* Text and moving images */}
       <div
-        className={`flex items-center justify-center px-6 py-20 text-center sm:px-12 md:px-10 lg:px-16 ${contentOrder}`}
+        className={`relative flex min-h-[100svh] items-center justify-center overflow-hidden px-6 py-20 text-center sm:px-12 md:px-10 lg:px-16 ${contentOrder}`}
       >
-        <div className="max-w-md">
-          <h2
-            data-feature-content
-            className="whitespace-pre-line text-3xl font-light leading-tight tracking-tight sm:text-4xl lg:text-5xl"
-          >
+        {/* Moving image layer */}
+        <div className="pointer-events-none absolute inset-0 z-10 hidden overflow-hidden md:block">
+          {images.map((item, index) => (
+            <div
+              key={item.src}
+              data-feature-moving-image
+              className="absolute left-1/2 top-1/2 aspect-[4/3] w-[75%]"
+              style={{ opacity: 0 }}
+            >
+              <Image
+                src={item.src}
+                alt={item.alt}
+                fill
+                sizes="(max-width: 768px) 75vw, 40vw"
+                className="object-cover"
+              />
+            </div>
+          ))}
+        </div>
+
+        {/* Fixed content while section is pinned */}
+        <div className="relative z-20 max-w-md">
+          <h2 className="whitespace-pre-line text-3xl font-light leading-tight tracking-tight sm:text-4xl lg:text-5xl">
             {title}
           </h2>
 
           {subtitle && (
             <p
-              data-feature-content
               style={{ color: accentColor }}
               className="mt-5 text-[10px] tracking-wide sm:text-xs"
             >
@@ -154,7 +237,6 @@ useGSAP(
           )}
 
           <Link
-            data-feature-content
             href={buttonHref}
             className="mt-8 inline-flex items-center gap-2 border-b border-current/40 pb-2 text-xs transition-opacity hover:opacity-70"
           >

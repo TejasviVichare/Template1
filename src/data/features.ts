@@ -1,42 +1,102 @@
+import type { FeatureImage } from "@/components/sections/FeatureSection";
 
-export const features = [
+type Feature = {
+  title: string;
+  subtitle?: string;
+  buttonText: string;
+  buttonHref: string;
+  images: FeatureImage[];
+  imagePosition: "left" | "right";
+  background: string;
+  textColor: string;
+  accentColor?: string;
+};
+
+export const features: Feature[] = [
   {
-    id: "art-architecture",
-    title: "Where Art Meets\nArchitecture.",
-    subtitle: "Small Spaces. Transformed With Art",
-    buttonText: "Explore More",
-    buttonHref: "/projects",
-    image: "/images/Image2.jpg",
-    imageAlt: "Interior with art and architectural details",
-    imagePosition: "left" as const,
-    background: "#1c1c1c",
-    textColor: "#ffffff",
-    accentColor: "#b39461",
+    title: "Thoughtful design,\nbeautiful living.",
+    subtitle: "RESIDENTIAL INTERIORS",
+    buttonText: "Discover more",
+    buttonHref: "/projects/residential",
+    imagePosition: "left",
+    background: "#e9e5df",
+    textColor: "#24231f",
+    accentColor: "#777064",
+    images: [
+      {
+        src: "/images/Image1.jpg",
+        alt: "Elegant residential interior",
+      },
+      {
+        src: "/images/Image2.jpg",
+        alt: "Warm living room interior",
+      },
+      {
+        src: "/images/Image3.jpg",
+        alt: "Contemporary residential space",
+      },
+      {
+        src: "/images/Image4.jpg",
+        alt: "Minimal bedroom interior",
+      },
+    ],
   },
+
   {
-    id: "art-beyond-words",
-    title: "Art That Speak\nBeyond Words",
-    subtitle: "Curated Art For Every Wall",
-    buttonText: "View All Canvas Art",
-    buttonHref: "/projects",
-    image: "/images/Image3.jpg",
-    imageAlt: "Curated artwork displayed in an interior",
-    imagePosition: "right" as const,
-    background: "#f4f0e9",
-    textColor: "#b39461",
-    accentColor: "#b39461",
+    title: "Spaces that inspire\nnew possibilities.",
+    subtitle: "COMMERCIAL INTERIORS",
+    buttonText: "Explore spaces",
+    buttonHref: "/projects/commercial",
+    imagePosition: "right",
+    background: "#d9d5ce",
+    textColor: "#24231f",
+    accentColor: "#777064",
+    images: [
+      {
+        src: "/images/Image1.jpg",
+        alt: "Modern commercial interior",
+      },
+      {
+        src: "/images/Image2.jpg",
+        alt: "Contemporary office space",
+      },
+      {
+        src: "/images/Image3.jpg",
+        alt: "Designed commercial lounge",
+      },
+      {
+        src: "/images/Image4.jpg",
+        alt: "Minimal workspace interior",
+      },
+    ],
   },
+
   {
-    id: "details-define-space",
-    title: "Details That Define\n a Space",
-    subtitle: "The Art That Completes Your Story",
-    buttonText: "View All Decor",
-    buttonHref: "/projects",
-    image: "/images/Image4.jpg",
-    imageAlt: "Decorative objects arranged on a shelf",
-    imagePosition: "left" as const,
-    background: "#b39461",
-    textColor: "#111111",
-    accentColor: "#ffffff",
+    title: "Every detail,\nconsidered.",
+    subtitle: "DESIGN & DETAIL",
+    buttonText: "View our approach",
+    buttonHref: "/services",
+    imagePosition: "left",
+    background: "#efede8",
+    textColor: "#24231f",
+    accentColor: "#777064",
+    images: [
+      {
+        src: "/images/Image1.jpg",
+        alt: "Interior design detail",
+      },
+      {
+        src: "/images/Image2.jpg",
+        alt: "Natural materials and textures",
+      },
+      {
+        src: "/images/Image3.jpg",
+        alt: "Furniture and lighting detail",
+      },
+      {
+        src: "/images/Image4.jpg",
+        alt: "Refined interior styling",
+      },
+    ],
   },
 ];

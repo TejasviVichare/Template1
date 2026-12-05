@@ -191,7 +191,7 @@ export default function FeatureSection({
               fill
               priority={index === 0}
               sizes="(max-width: 768px) 100vw, 50vw"
-              className="object-cover object-center"
+              className="object-center"
             />
           </div>
         ))}

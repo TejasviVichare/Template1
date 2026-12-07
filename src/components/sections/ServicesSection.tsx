@@ -125,9 +125,9 @@ export default function ServicesSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative min-h-screen overflow-hidden bg-[#1c1c1c] text-white"
+      className="relative  overflow-hidden bg-[#1c1c1c] text-white"
     >
-      <div className="mx-auto flex min-h-screen max-w-[1440px] flex-col justify-center px-6 py-16 sm:px-10 lg:px-[5%] lg:py-20">
+      <div className="mx-auto flex  max-w-[1440px] flex-col justify-center px-6 py-16 sm:px-10 lg:px-[5%] lg:py-20">
 
         {/* Headline stays at the top while scrolling */}
         <div className="shrink-0">

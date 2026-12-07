@@ -8,6 +8,11 @@ import ServicesSection from "@/components/sections/ServicesSection";
 import CTASection from "@/components/sections/CTASection";
 import Footer from "@/components/layout/Footer";
 import ValuesSection from "@/components/sections/ValuesSection";
+import SoulSection from "@/components/sections/SoulSection";
+import BrandMarquee from "@/components/sections/BrandMarquee";
+import VisionSection from "@/components/sections/VisionSection";
+import SpaceGivesBackSection from "@/components/sections/SpaceGivesBackSection";
+import NoteSection from "@/components/sections/NoteSection";
 
 
 export default function Home() {
@@ -24,7 +29,12 @@ export default function Home() {
       ))}
       <ServicesSection />
      <CTASection />
+     <SoulSection />
      <ValuesSection />
+     <BrandMarquee />
+     <VisionSection />
+     <SpaceGivesBackSection />
+     <NoteSection />
      <Footer />
     </main>
   );

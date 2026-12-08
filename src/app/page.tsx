@@ -18,7 +18,7 @@ import NoteSection from "@/components/sections/NoteSection";
 export default function Home() {
   return (
     <main>
-      <Navbar />
+      {/* <Navbar /> */}
       <HeroSection />
       <IntroSection />
  {features.map((feature, index) => (
@@ -35,7 +35,7 @@ export default function Home() {
      <VisionSection />
      <SpaceGivesBackSection />
      <NoteSection />
-     <Footer />
+     {/* <Footer /> */}
     </main>
   );
 }

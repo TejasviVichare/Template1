@@ -11,7 +11,7 @@ export const siteConfig = {
       "Thoughtfully designed interiors that bring beauty, balance, and meaning to everyday living.",
     buttonText: "Explore our work",
     buttonHref: "/projects",
-    image: "/images/hero-interior.png",
+    image: "/images/hero-interior.jpg",
   },
 
   navigation: [

@@ -123,7 +123,7 @@ export default function Footer() {
           <div>
             <h2
               data-footer-heading
-              className="max-w-[700px] text-[57px] font-light leading-[0.98] tracking-[-0.055em]"
+              className="max-w-[700px] md:text-[57px] text-[27px]  font-light leading-[0.98] tracking-[-0.055em]"
             >
               Let&apos;s Create
               <br />

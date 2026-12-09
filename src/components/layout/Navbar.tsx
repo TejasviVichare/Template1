@@ -23,7 +23,7 @@ const Navbar = () => {
         {/* Brand / Logo */}
         <Link href="/" className="relative z-50 flex items-center">
           <Image
-            src="/images/logo.jpg"
+            src="/images/logo.png"
             alt={siteConfig.name || "MIRAKI Art Wall & Decor"}
             width={160}
             height={60}

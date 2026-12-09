@@ -91,7 +91,7 @@ export default function VisionSection() {
 
           <h2
             data-vision-heading
-            className="max-w-[560px] text-[clamp(2.2rem,4.2vw,4.5rem)] font-light leading-[1.05] tracking-[-0.045em]"
+            className="max-w-[560px] text-[clamp(2.2rem,3.2vw,4.5rem)] font-light leading-[1.05] tracking-[-0.045em]"
           >
             A World Where Every
             <br className="hidden lg:block" />&nbsp;&nbsp; Space Tells a Story.

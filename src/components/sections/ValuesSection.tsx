@@ -109,7 +109,7 @@ export default function ValuesSection() {
         className="pointer-events-none absolute inset-0 flex items-center justify-center"
       >
         <Image
-          src="/images/for-background.png"
+          src="/images/logo2.png"
           alt=""
           width={1200}
           height={1000}
